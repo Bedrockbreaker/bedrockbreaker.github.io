@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export type Props = HTMLAttributes<"li">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<li class:list={["leading-7", className]} {...props}>
+	<slot />
+</li>

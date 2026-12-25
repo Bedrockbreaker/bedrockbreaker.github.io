@@ -1,0 +1,23 @@
+---
+import A from "../components/Typography/A.astro";
+import H1 from "../components/Typography/H1.astro";
+import P from "../components/Typography/P.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+	tabTitle="404"
+	ogTitle="About Jenson Searle"
+	ogDescription="Senior Gameplay Engineer - Systems & Tools"
+	noContainerDiv
+>
+	<div class="flex flex-col items-center h-full mx-auto">
+		<H1>Unknown Page</H1>
+		<P>It seems you've found a page that doesn't exist.</P>
+		<P>
+			Why not head back <A href="/">home</A>?
+		</P>
+		<div class="grow" />
+		<P class="text-(--background-primary)">You found an easteregg!</P>
+	</div>
+</Layout>

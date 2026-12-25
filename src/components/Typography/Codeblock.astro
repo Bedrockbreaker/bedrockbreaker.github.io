@@ -1,0 +1,17 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export type Props = HTMLAttributes<"pre">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<pre
+	class:list={[
+		"relative overflow-x-auto rounded-md px-[1.3rem] py-[1.2rem] font-mono text-sm [&>*]:px-0 [&>*]:py-0",
+		className,
+	]}
+	{...props}
+>
+<code class="relative rounded-sm bg-secondary px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold"><slot /></code>
+</pre>

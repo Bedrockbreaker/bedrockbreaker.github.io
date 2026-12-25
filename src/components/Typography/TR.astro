@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export type Props = HTMLAttributes<"tr">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<tr class:list={["m-0 border-t p-0 even:bg-secondary", className]} {...props}>
+	<slot />
+</tr>

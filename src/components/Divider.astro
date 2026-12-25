@@ -1,0 +1,18 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export interface Props extends HTMLAttributes<"div"> {
+	orientation?: "horizontal" | "vertical";
+}
+
+const { class: className, orientation = "horizontal", ...props } = Astro.props;
+---
+
+<div
+	data-orientation={orientation}
+	class:list={[
+		"bg-(--border-primary) shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px",
+		className,
+	]}
+	{...props}
+></div>

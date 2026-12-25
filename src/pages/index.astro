@@ -1,0 +1,48 @@
+---
+import H1 from "../components/Typography/H1.astro";
+import H2 from "../components/Typography/H2.astro";
+import P from "../components/Typography/P.astro";
+import Layout from "../layouts/Layout.astro";
+import Yggdrasil from "../assets/branding/Yggdrasil.astro";
+import LinkButton from "../components/LinkButton.astro";
+import Large from "../components/Typography/Large.astro";
+import HoverTilt from "../components/HoverTilt.astro";
+import DeepDiveSummaryCard from "../components/DeepDiveSummaryCard.astro";
+---
+
+<Layout
+	tabTitle="About"
+	ogTitle="About Jenson Searle"
+	ogDescription="Senior Gameplay Engineer - Systems & Tools"
+>
+	<H1 class="text-center -mt-6">Jenson Searle</H1>
+	<H2 class="text-center justify-center">
+		Senior Gameplay Engineer
+		<br class="md:hidden" />
+		<span class="hidden md:inline-block">&nbsp;-&nbsp;</span>
+		Systems & Tools
+	</H2>
+	<div class="flex flex-col md:flex-row my-6">
+		<div class="flex-1/3">
+			<HoverTilt className="mx-auto w-min">
+				<Yggdrasil class="w-64 h-64" />
+			</HoverTilt>
+		</div>
+		<div class="flex-2/3 text-center my-auto">
+			<Large class="text-xl">Building the systems behind gameplay.</Large>
+			<P class="max-w-[40rem] mx-auto">
+				I design and implement foundational gameplay architecture,
+				extensible runtime systems, and designer-facing development
+				tools. My work spans Unreal Engine, Unity, Godot, and custom
+				engines, using C++ and C#.
+			</P>
+			<div class="mt-6 flex flex-row gap-6 justify-center">
+				<LinkButton href="/tech">Technical Deep Dives</LinkButton>
+				<LinkButton href="/resume" kind="outline">
+					Résumé
+				</LinkButton>
+			</div>
+		</div>
+	</div>
+	<DeepDiveSummaryCard entry="spellcrafting" />
+</Layout>

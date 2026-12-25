@@ -1,0 +1,17 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export type Props = HTMLAttributes<"h4">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<h4
+	class:list={[
+		"mt-6 scroll-m-20 text-xl font-header font-semibold tracking-tight",
+		className,
+	]}
+	{...props}
+>
+	<slot />
+</h4>

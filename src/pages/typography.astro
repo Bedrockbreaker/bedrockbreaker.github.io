@@ -1,0 +1,109 @@
+---
+import Layout from "../layouts/Layout.astro";
+import H1 from "../components/Typography/H1.astro";
+import H2 from "../components/Typography/H2.astro";
+import H3 from "../components/Typography/H3.astro";
+import H4 from "../components/Typography/H4.astro";
+import Lead from "../components/Typography/Lead.astro";
+import P from "../components/Typography/P.astro";
+import Blockquote from "../components/Typography/Blockquote.astro";
+import A from "../components/Typography/A.astro";
+import UL from "../components/Typography/UL.astro";
+import LI from "../components/Typography/LI.astro";
+import Code from "../components/Typography/Code.astro";
+import Table from "../components/Typography/Table.astro";
+import THead from "../components/Typography/THead.astro";
+import TBody from "../components/Typography/TBody.astro";
+import TR from "../components/Typography/TR.astro";
+import TH from "../components/Typography/TH.astro";
+import TD from "../components/Typography/TD.astro";
+import Muted from "../components/Typography/Muted.astro";
+import Large from "../components/Typography/Large.astro";
+import Small from "../components/Typography/Small.astro";
+import Divider from "../components/Divider.astro";
+---
+
+<Layout tabTitle="Typography Demo">
+	<H1>Chronicles of the Last Frontier</H1>
+	<Lead>
+		In a distant galaxy goverend by typography, words held power -- and
+		fonts were everything.
+	</Lead>
+	<P>
+		The year was 4040, and humanity had settled the Nebula Serif Quadrant.
+		Each colony swore fealty to a different typeface, and all was harmonious
+		-- until the <span class="font-bold">Comic Sans Uprising</span>.
+	</P>
+	<H2>The Sans Wars</H2>
+	<P>
+		The first shots were fired when a courier ship broadcast a transmission
+		in unlicensed Papyrus. By morning, every respectable design guild had
+		declared war.
+	</P>
+	<Blockquote>
+		"Typography is civilization," declared Archduke Helvetica. "Chaos begins
+		with inconsistent kerning."
+	</Blockquote>
+	<H3>The Rise of the Fontsmith</H3>
+	<P>
+		From the dust of conflict emerged an unlikely hero: a lowly typesetter
+		named Em Dash, armed with nothing but a monospaced conscience and a
+		background in ligature engineering.
+	</P>
+	<P>
+		Em Dash's first decree was published via{" "}
+		<A href="https://xkcd.com/927" target="_blank">
+			The Great Alignment{""}
+		</A>
+		-- a distributed font blockchain that could not be kerned or corrupted.
+	</P>
+	<H4>The Laws of Balance</H4>
+	<UL>
+		<LI>All headers must scale predictably across breakpoints.</LI>
+		<LI>All code shall be written in a legible monospace font.</LI>
+		<LI>All blockquotes must carry attribution and intent.</LI>
+	</UL>
+	<P>
+		The new order introduced syntactic equality across colonies. Even
+		long-forgotten variants like <Code>display: grid</Code> were treated
+		with reverence.
+	</P>
+	<H3>Tabular Truth</H3>
+	<Table>
+		<THead>
+			<TR>
+				<TH>Colony</TH>
+				<TH>Primary Typeface</TH>
+				<TH>Mood</TH>
+			</TR>
+		</THead>
+		<TBody>
+			<TR>
+				<TD>Gridlock-7</TD>
+				<TD>Roboto Mono</TD>
+				<TD>Structured</TD>
+			</TR>
+			<TR>
+				<TD>Serenia</TD>
+				<TD>Georgia</TD>
+				<TD>Calm</TD>
+			</TR>
+			<TR>
+				<TD>Italicus</TD>
+				<TD>Open Sans Italic</TD>
+				<TD>Dramatic</TD>
+			</TR>
+		</TBody>
+	</Table>
+	<P>
+		Despite early resistance, the Fontsmith's code propagated. Designers and
+		developers alike began to unify their specs.
+	</P>
+	<Muted>Even hostile systems adopted the muted color palette.</Muted>
+	<Large>A New Baseline</Large>
+	<Small>
+		Postscript: Em Dash retired on the moonbase Italica, writing font jokes
+		no one fully understood.
+	</Small>
+	<Divider />
+</Layout>

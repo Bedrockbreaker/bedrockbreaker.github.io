@@ -1,0 +1,165 @@
+---
+import LinkedIn from "../assets/socials/LinkedIn.astro";
+import GitHub from "../assets/socials/GitHub.astro";
+import Divider from "./Divider.astro";
+import { ThemeSelector } from "./React/ThemeSelector";
+import Email from "../assets/socials/Email.astro";
+---
+
+<footer class="sticky mt-24 text-sm bg-tertiary">
+	<Divider class="bg-accent" />
+	<div class="flex justify-center">
+		<div class="flex flex-col p-6 gap-6 max-w-7xl grow">
+			<div class="flex flex-col gap-6 md:flex-row md:justify-between md:items-center">
+				<div class="flex flex-col gap-y-1 h-full">
+					<span class="font-bold">Jenson Searle</span>
+					<span>
+						<a href="/" class="hover:text-anchor transition-colors">
+							About
+						</a>
+					</span>
+					<span>
+						<a
+							href="/selected-work"
+							class="hover:text-anchor transition-colors"
+						>
+							Selected Works
+						</a>
+					</span>
+					<span>
+						<a
+							href="/resume"
+							class="hover:text-anchor transition-colors"
+						>
+							Résumé
+						</a>
+					</span>
+					<span>
+						<a
+							href="/contact"
+							class="hover:text-anchor transition-colors"
+						>
+							Contact
+						</a>
+					</span>
+				</div>
+				<div class="flex flex-col gap-y-1 h-full">
+					<span class="font-bold">Technical Deep Dives</span>
+					<span>
+						<a
+							href="/tech/rails-movement"
+							class="hover:text-anchor transition-colors"
+						>
+							On Rails
+						</a>
+					</span>
+					<span>
+						<a
+							href="/tech/spellcrafting"
+							class="hover:text-anchor transition-colors"
+						>
+							Spellcrafting
+						</a>
+					</span>
+					<span>
+						<a
+							href="/tech/validator-framework"
+							class="hover:text-anchor transition-colors"
+						>
+							Debugging Designers
+						</a>
+					</span>
+					<span>
+						<a
+							href="/tech/engine-runtime"
+							class="hover:text-anchor transition-colors"
+						>
+							A World of Its Own
+						</a>
+					</span>
+					<!-- <span>
+						<a
+							href="/tech/camera-system"
+							class="hover:text-anchor transition-colors"
+						>
+							In Focus
+						</a>
+					</span>
+					<span>
+						<a
+							href="/tech/input-architecture"
+							class="hover:text-anchor transition-colors"
+						>
+							Taking Control
+						</a>
+					</span> -->
+					<span>
+						<a
+							href="/tech"
+							class="hover:text-anchor transition-colors"
+						>
+							See more...
+						</a>
+					</span>
+				</div>
+				<div class="flex flex-col gap-y-1 h-full">
+					<span class="font-bold">Miscellaneous</span>
+					<span>
+						<a
+							href="/privacy-policy"
+							class="hover:text-anchor transition-colors"
+						>
+							Privacy Policy
+						</a>
+					</span>
+					<span>
+						<a
+							href="/cookies"
+							class="hover:text-anchor transition-colors"
+						>
+							Cookies
+						</a>
+					</span>
+				</div>
+				<div class="flex flex-col gap-y-1 h-full">
+					<ThemeSelector client:visible />
+				</div>
+			</div>
+			<Divider />
+			<div class="flex flex-row flex-wrap gap-x-3 gap-y-1">
+				<span class="w-full">Follow | Contact</span>
+				<a
+					href="https://github.com/Bedrockbreaker"
+					aria-label="GitHub"
+					target="_blank"
+				>
+					<GitHub />
+				</a>
+				<a
+					href="https://www.linkedin.com/in/jenson-searle"
+					aria-label="LinkedIn"
+					target="_blank"
+				>
+					<LinkedIn />
+				</a>
+				<a
+					href="mailto:searlejenson@gmail.com"
+					aria-label="E-Mail"
+					target="_blank"
+				>
+					<Email />
+				</a>
+			</div>
+			<span>
+				Copyright © 2024-{new Date().getFullYear() + 1} Bedrockbreaker.{" "}
+				<a
+					href="https://github.com/Bedrockbreaker/bedrockbreaker.github.io/blob/main/LICENSE"
+					target="_blank"
+					class="font-medium underline underline-offset-4"
+				>
+					MIT No-AI License.
+				</a>
+			</span>
+		</div>
+	</div>
+</footer>

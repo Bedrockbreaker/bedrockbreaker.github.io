@@ -5,13 +5,9 @@
 A personal and portfolio site.
 
 Built with:
-- Typescript
+- Astro
 - React
-- React Router
-- Vite
+- Typescript
 - Tailwind
-- shadcn/UI
-- react-i18next
-- Lucide
+- Lucide Icons
 - Embla Carousel
-- GitHub Pages

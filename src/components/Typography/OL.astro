@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export type Props = HTMLAttributes<"ol">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<ol class:list={["my-6 ml-6 list-decimal [&>li]:mt-2", className]} {...props}>
+	<slot />
+</ol>

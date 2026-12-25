@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export type Props = HTMLAttributes<"table">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<table class:list={["my-6 w-full overflow-y-auto", className]} {...props}>
+	<slot />
+</table>

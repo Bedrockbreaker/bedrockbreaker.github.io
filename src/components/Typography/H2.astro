@@ -1,0 +1,17 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export type Props = HTMLAttributes<"h2">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<h2
+	class:list={[
+		"flex flex-row grow mt-10 scroll-m-20 border-b pb-2 text-3xl font-header font-semibold tracking-tight first:mt-0",
+		className,
+	]}
+	{...props}
+>
+	<slot />
+</h2>

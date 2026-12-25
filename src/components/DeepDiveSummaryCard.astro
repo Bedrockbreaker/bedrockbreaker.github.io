@@ -1,0 +1,23 @@
+---
+import { getEntry } from "astro:content";
+import { AstroError } from "astro/errors";
+import type { HTMLAttributes } from "astro/types";
+
+export interface Props extends HTMLAttributes<"div"> {
+	entry: string;
+}
+
+const { entry, ...props } = Astro.props;
+
+if (entry === "")
+	throw new AstroError("Given deep dive entry id was an empty string.");
+
+const page = await getEntry("deepDives", entry);
+if (page === undefined)
+	throw new AstroError(`No deep dive with id "${entry}" found.`);
+---
+
+<div>
+	{page.data.title}
+	{page.data.subtitle}
+</div>

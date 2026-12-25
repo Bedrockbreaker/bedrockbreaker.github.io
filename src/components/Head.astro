@@ -1,0 +1,85 @@
+---
+import { Font } from "astro:assets";
+
+export interface Props {
+	tabTitle: string;
+	ogTitle?: string;
+	ogDescription?: string;
+	ogImage?: string;
+	ogImageAlt?: string;
+	discordEmbedColor?: string;
+}
+
+const {
+	tabTitle,
+	ogTitle,
+	ogDescription,
+	ogImage,
+	ogImageAlt,
+	discordEmbedColor,
+} = Astro.props;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" href="/favicon.ico" />
+<meta name="generator" content={Astro.generator} />
+
+<title>{tabTitle} | Jenson Searle</title>
+
+<!-- Open Graph / Facebook -->
+<meta
+	name="title"
+	property="og:title"
+	content={ogTitle ?? (tabTitle || "Jenson Searle")}
+/>
+<meta
+	name="description"
+	property="og:description"
+	content={ogDescription ?? ""}
+/>
+<meta property="og:url" content="https://jensonsearle.com" />
+<meta property="og:site_name" content="About Jenson Searle" />
+<meta
+	property="og:image"
+	content={ogImage ?? "https://jensonsearle.com/socials-banner.png"}
+/>
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={ogImageAlt ?? "Portfolio Logo"} />
+<meta property="og:locale" content="en_US" />
+
+<!-- LinkedIn -->
+<meta
+	name="author"
+	property="article:author"
+	content="https://www.linkedin.com/in/jenson-searle"
+/>
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+
+<!-- Discord -->
+<meta name="theme-color" content={discordEmbedColor ?? "#660E0E"} />
+
+<Font cssVariable="--font-inter" preload />
+<Font cssVariable="--font-noto-sans" preload />
+
+<script is:inline>
+	// Avoid "Flash of Unstyled Content."
+	(function RenderTheme() {
+		const theme = localStorage.theme;
+		const prefersDark = window.matchMedia(
+			"(prefers-color-scheme: dark)",
+		).matches;
+
+		if (theme === "dark" || (theme === undefined && prefersDark))
+			document.documentElement.classList.add("dark");
+	})();
+
+	// Don't transition the colors on page load, but allow it to transition on theme change.
+	window.addEventListener("load", () =>
+		document.body.classList.add("transition-colors"),
+	);
+</script>

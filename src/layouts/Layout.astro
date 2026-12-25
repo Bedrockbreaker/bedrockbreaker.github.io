@@ -1,0 +1,55 @@
+---
+import "../styles/global.css";
+import Head from "../components/Head.astro";
+import type { Props as HeadProps } from "../components/Head.astro";
+import Footer from "../components/Footer.astro";
+import { Navigation } from "../components/React/Navigation";
+import BackgroundSquares from "../components/BackgroundSquares.astro";
+
+export interface Props extends HeadProps {
+	noContainerDiv?: boolean;
+}
+
+const {
+	tabTitle,
+	ogTitle,
+	ogDescription,
+	ogImage,
+	ogImageAlt,
+	discordEmbedColor,
+	noContainerDiv = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="h-full">
+	<head>
+		<Head
+			tabTitle={tabTitle}
+			ogTitle={ogTitle}
+			ogDescription={ogDescription}
+			ogImage={ogImage}
+			ogImageAlt={ogImageAlt}
+			discordEmbedColor={discordEmbedColor}
+		/>
+		<slot name="head" />
+	</head>
+	<body class="h-full bg-primary text-primary flex flex-col grow">
+		<BackgroundSquares />
+		<Navigation
+			client:load
+			transition:animate="none"
+			transition:name="nav"
+		/>
+		<div class="shrink-0 grow">
+			{noContainerDiv ? (
+				<slot />
+			) : (
+				<div class="flex flex-col p-6 max-w-7xl mx-auto grow overflow-x-hidden">
+					<slot />
+				</div>
+			)}
+		</div>
+		<Footer />
+	</body>
+</html>

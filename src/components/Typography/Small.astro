@@ -1,0 +1,11 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+export type Props = HTMLAttributes<"p">;
+
+const { class: className, ...props } = Astro.props;
+---
+
+<p class:list={["text-sm font-medium leading-none", className]} {...props}>
+	<slot />
+</p>

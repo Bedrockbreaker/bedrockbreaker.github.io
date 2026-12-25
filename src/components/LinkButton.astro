@@ -1,0 +1,15 @@
+---
+import { GetClasses, type ButtonPropsAstro } from "../util/ButtonVariants";
+
+export type Props = ButtonPropsAstro;
+
+const { kind, size, class: className, ...props } = Astro.props;
+---
+
+<a
+	data-slot="button"
+	class:list={GetClasses({ kind, size, className })}
+	{...props}
+>
+	<slot />
+</a>

@@ -1,0 +1,18 @@
+---
+import BackgroundSquares_1 from "../assets/branding/BackgroundSquares_1.astro";
+import BackgroundSquares_2 from "../assets/branding/BackgroundSquares_2.astro";
+---
+
+<div
+	class="pointer-events-none fixed top-0 left-0 w-full h-full -z-10"
+	style={{
+		maskImage:
+			"linear-gradient(to right, black, black calc(50% - 768px), transparent calc(50% - 640px), transparent calc(50% + 640px), black calc(50% + 768px), black)",
+		WebkitMaskImage:
+			"linear-gradient(to right, black, black calc(50% - 768px), transparent calc(50% - 640px), transparent calc(50% + 640px), black calc(50% + 768px), black)",
+	}}
+>
+	<BackgroundSquares_1 class="absolute top-0 left-0 w-full h-full stroke-[oklch(.15_0_0)]/25 dark:stroke-[oklch(.85_0_0)]/25" />
+	<BackgroundSquares_2 class="absolute top-0 left-0 w-full h-full stroke-[oklch(.15_0_0)]/25 dark:stroke-[oklch(.85_0_0)]/25" />
+</div>
+;

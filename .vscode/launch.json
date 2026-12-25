@@ -5,27 +5,37 @@
 	"version": "0.2.0",
 	"configurations": [
 		{
-			"name": "Launch Vite Dev",
+			"name": "Dev",
 			"request": "launch",
-			"runtimeArgs": ["run-script", "dev"],
+			"runtimeArgs": [
+				"run-script",
+				"dev"
+			],
 			"runtimeExecutable": "npm",
-			"skipFiles": ["<node_internals>/**"],
+			"skipFiles": [
+				"<node_internals>/**"
+			],
 			"type": "node",
 			"console": "integratedTerminal",
 			"internalConsoleOptions": "neverOpen"
 		},
 		{
-			"name": "Launch Vite Dev --host",
+			"name": "Dev --host",
 			"request": "launch",
-			"runtimeArgs": ["run-script", "dev-host"],
+			"runtimeArgs": [
+				"run-script",
+				"dev-host"
+			],
 			"runtimeExecutable": "npm",
-			"skipFiles": ["<node_internals>/**"],
+			"skipFiles": [
+				"<node_internals>/**"
+			],
 			"type": "node",
 			"console": "integratedTerminal",
 			"internalConsoleOptions": "neverOpen"
 		},
 		{
-			"name": "Launch Browser",
+			"name": "Browser",
 			"request": "launch",
 			"type": "chrome",
 			"windows": {
@@ -34,14 +44,17 @@
 			"linux": {
 				"runtimeExecutable": "/opt/brave.com/brave/brave-browser"
 			},
-			"url": "http://localhost:5173",
+			"url": "http://localhost:4321",
 			"webRoot": "${workspaceFolder}/"
 		}
 	],
 	"compounds": [
 		{
 			"name": "Debug",
-			"configurations": ["Launch Vite Dev", "Launch Browser"],
+			"configurations": [
+				"Dev",
+				"Browser"
+			],
 			"presentation": {
 				"hidden": false,
 				"group": "",
@@ -50,7 +63,10 @@
 		},
 		{
 			"name": "Debug --host",
-			"configurations": ["Launch Vite Dev --host", "Launch Browser"],
+			"configurations": [
+				"Dev --host",
+				"Browser"
+			],
 			"presentation": {
 				"hidden": false,
 				"group": "",

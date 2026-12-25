@@ -1,0 +1,37 @@
+---
+import {
+	Image,
+	type LocalImageProps,
+	type RemoteImageProps,
+} from "astro:assets";
+
+export type Props = LocalImageProps | RemoteImageProps;
+
+const {
+	width = 200,
+	height = 200,
+	alt,
+	class: className,
+	...props
+} = Astro.props;
+const regexp = /^.+\|(\d+)x(\d+)$/g;
+const matches = alt ? [...alt.matchAll(regexp)] : [];
+
+let parsedWidth = width;
+let parsedHeight = height;
+let parsedAlt = alt ?? "";
+
+if (matches.length > 0) {
+	parsedWidth = parseInt(matches[0][1]);
+	parsedHeight = parseInt(matches[0][2]);
+	parsedAlt = alt?.replace(/\|\d+x\d+$/, "") ?? "";
+}
+---
+
+<Image
+	width={parsedWidth}
+	height={parsedHeight}
+	alt={parsedAlt}
+	class:list={["rounded-md", className]}
+	{...props}
+/>
