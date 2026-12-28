@@ -6,6 +6,12 @@ export type Props = HTMLAttributes<"p">;
 const { class: className, ...props } = Astro.props;
 ---
 
-<p class:list={["text-sm text-secondary leading-snug", className]} {...props}>
+<p
+	class:list={[
+		"text-sm text-secondary leading-snug not-first:mt-6",
+		className,
+	]}
+	{...props}
+>
 	<slot />
 </p>

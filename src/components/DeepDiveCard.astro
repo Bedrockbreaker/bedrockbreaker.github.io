@@ -1,0 +1,71 @@
+---
+import { getEntry } from "astro:content";
+import { AstroError } from "astro/errors";
+import type { HTMLAttributes } from "astro/types";
+import { Image } from "astro:assets";
+import HoverTilt from "./HoverTilt.astro";
+import LinkButton from "./LinkButton.astro";
+import H4 from "./Typography/H4.astro";
+import Muted from "./Typography/Muted.astro";
+import { ArrowRight } from "lucide-react";
+import Badge from "./Badge.astro";
+
+export interface Props extends HTMLAttributes<"article"> {
+	deepdiveId: string;
+	highlightCTA?: boolean;
+}
+
+const {
+	deepdiveId,
+	highlightCTA = false,
+	class: className,
+	...props
+} = Astro.props;
+
+if (deepdiveId === "")
+	throw new AstroError("Given deep dive entry id was an empty string.");
+
+const entry = await getEntry("deepDives", deepdiveId);
+if (entry === undefined)
+	throw new AstroError(`No deep dive with id "${deepdiveId}" found.`);
+---
+
+<article
+	class:list={[
+		"flex flex-col md:flex-row gap-6 bg-secondary rounded-md p-6 border shadow-lg h-min",
+		className,
+	]}
+	{...props}
+>
+	<div class="md:hidden -mt-6">
+		<H4 class="text-center">{entry.data.title}</H4>
+	</div>
+	<HoverTilt className="self-center min-w-64">
+		<Image
+			src={entry.data.thumbnail}
+			alt={entry.data.thumbnailAlt}
+			width="256"
+			height="256"
+			loading="eager"
+			class="rounded-md"
+		/>
+	</HoverTilt>
+	<div class="flex flex-col">
+		<H4 class="max-md:hidden mt-3!">{entry.data.title}</H4>
+		<div class="flex flex-row gap-1 md:mt-6 max-md:justify-center">
+			{entry.data.badges.map(({ text, kind }) => (
+				<Badge kind={kind}>{text}</Badge>
+			))}
+		</div>
+		<Muted>{entry.data.description}</Muted>
+		<div class="grow" />
+		<LinkButton
+			href={`/tech/${entry.id}`}
+			kind="outline"
+			class={`group w-min mt-6 max-md:mx-auto mb-3 ${highlightCTA ? "border-accent" : ""}`}
+		>
+			Explore the Deep Dive{" "}
+			<ArrowRight className="motion-safe:group-hover:translate-x-1 transition-all" />
+		</LinkButton>
+	</div>
+</article>

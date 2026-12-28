@@ -1,0 +1,60 @@
+---
+import { AstroError } from "astro/errors";
+import type { HTMLAttributes } from "astro/types";
+import { getEntry } from "astro:content";
+import H4 from "./Typography/H4.astro";
+import { Image } from "astro:assets";
+import HoverTilt from "./HoverTilt.astro";
+import Muted from "./Typography/Muted.astro";
+import Badge from "./Badge.astro";
+import LinkButton from "./LinkButton.astro";
+
+export interface Props extends HTMLAttributes<"article"> {
+	projectId: string;
+}
+
+const { projectId, class: className, ...props } = Astro.props;
+
+if (projectId === "")
+	throw new AstroError("Given project id was an empty string.");
+
+const project = await getEntry("projects", projectId);
+if (project === undefined)
+	throw new AstroError(`No project with id "${projectId}" found.`);
+---
+
+<article
+	class="flex flex-col md:flex-row items-center bg-secondary rounded-md border shadow-lg p-6 gap-6"
+	{...props}
+>
+	<div class="md:hidden -mt-6">
+		<H4>{project.data.title}</H4>
+	</div>
+	<HoverTilt className="self-center min-w-64">
+		<Image
+			src={project.data.thumbnail}
+			alt={project.data.thumbnailAlt}
+			width="256"
+			height="256"
+			loading="eager"
+			class="rounded-md"
+		/>
+	</HoverTilt>
+	<div class="flex flex-col">
+		<H4 class="max-md:hidden mt-3!">{project.data.title}</H4>
+		<div class="flex flex-row gap-1 md:mt-6 max-md:justify-center">
+			{project.data.badges.map(({ text, kind }) => (
+				<Badge kind={kind}>{text}</Badge>
+			))}
+		</div>
+		<Muted>{project.data.description}</Muted>
+		<div class="grow" />
+		<div class="flex flex-row gap-6 mt-6 max-md:justify-center">
+			{project.data.links?.map(({ url, text, icon }) => (
+				<LinkButton href={url} target="_blank">
+					{text}
+				</LinkButton>
+			))}
+		</div>
+	</div>
+</article>

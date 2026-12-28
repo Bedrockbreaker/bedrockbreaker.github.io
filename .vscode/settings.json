@@ -4,5 +4,13 @@
 	},
 	"tailwindCSS.classFunctions": [
 		"CreateVariantsConfig"
+	],
+	"json.schemas": [
+		{
+			"fileMatch": [
+				"/src/content/projects.json"
+			],
+			"url": "./.astro/collections/projects.schema.json"
+		}
 	]
 }

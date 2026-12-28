@@ -1,0 +1,89 @@
+[
+	{
+		"id": "katalyst",
+		"title": "Project: Katalyst",
+		"description": "Lead Engineer for an unreleased title by Tongue In Cheek Productions. Directing technical efforts of a 15+ person team. Managing the engineering work for engine, gameplay, tools, build, network, and platform programming.",
+		"thumbnail": "../assets/project-thumbnails/katalyst.png",
+		"thumbnailAlt": "Three anthropomorphic robot cats with varied facial expressions",
+		"badges": [
+			{
+				"text": "Pre-Production",
+				"kind": "red"
+			},
+			{
+				"text": "Team Lead",
+				"kind": "green"
+			},
+			{
+				"text": "Multiplayer",
+				"kind": "orange"
+			}
+		]
+	},
+	{
+		"id": "pnoq",
+		"title": "pnoq",
+		"description": "Supervising engineer for an arcade-like title released on Steam by Tongue In Cheek Productions. Led technical direction and implemented core mechanics.",
+		"thumbnail": "../assets/project-thumbnails/pnoq.png",
+		"thumbnailAlt": "The pnoq logo with a old television set",
+		"badges": [
+			{
+				"text": "Released",
+				"kind": "purple"
+			},
+			{
+				"text": "Technical Direction",
+				"kind": "pink"
+			},
+			{
+				"text": "Single-Player",
+				"kind": "blue"
+			}
+		],
+		"links": [
+			{
+				"url": "https://store.steampowered.com/app/4408100/pnoq",
+				"text": "Steam Storepage",
+				"icon": "steam"
+			},
+			{
+				"url": "https://tongueincheek.dev/games/pnoq",
+				"text": "Release Details",
+				"icon": "external"
+			}
+		]
+	},
+	{
+		"id": "graduated-cylinders",
+		"title": "Graduated Cylinders",
+		"description": "Independent developer of a popular Minecraft mod. Iterated based on community feedback and gathered crowd-sourced translations.",
+		"thumbnail": "../assets/project-thumbnails/graduatedcylinders.png",
+		"thumbnailAlt": "A man staring at a test tube filled with a green chemical",
+		"badges": [
+			{
+				"text": "Released",
+				"kind": "green"
+			},
+			{
+				"text": "Open Source",
+				"kind": "purple"
+			},
+			{
+				"text": "100K+ Downloads",
+				"kind": "blue"
+			}
+		],
+		"links": [
+			{
+				"url": "https://www.curseforge.com/minecraft/mc-mods/graduated-cylinders",
+				"text": "Releases",
+				"icon": "curseforge"
+			},
+			{
+				"url": "https://github.com/Bedrockbreaker/Graduated-Cylinders",
+				"text": "Source Code",
+				"icon": "github"
+			}
+		]
+	}
+]

@@ -51,7 +51,7 @@ function SheetOverlay({ className = "", ...props }: DialogOverlayProps) {
 }
 
 const GetSheetContentClasses = CreateVariantsConfig(
-	"bg-primary data-[state=open]:animate-in data-[state=closed]:animate-out fixed z-50 flex flex-col "
+	"bg-primary motion-safe:data-[state=open]:animate-in motion-safe:data-[state=closed]:animate-out fixed z-50 flex flex-col "
 	+ "gap-4 shadow-lg transition ease-in-out data-[state=closed]:duration-300 "
 	+ "data-[state=open]:duration-500 border-accent",
 	{

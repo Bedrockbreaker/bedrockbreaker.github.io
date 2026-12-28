@@ -5,9 +5,13 @@ import P from "../components/Typography/P.astro";
 import Layout from "../layouts/Layout.astro";
 import Yggdrasil from "../assets/branding/Yggdrasil.astro";
 import LinkButton from "../components/LinkButton.astro";
-import Large from "../components/Typography/Large.astro";
 import HoverTilt from "../components/HoverTilt.astro";
-import DeepDiveSummaryCard from "../components/DeepDiveSummaryCard.astro";
+import DeepDiveCard from "../components/DeepDiveCard.astro";
+import Divider from "../components/Divider.astro";
+import H3 from "../components/Typography/H3.astro";
+import H4 from "../components/Typography/H4.astro";
+import { Carousel } from "../components/React/Carousel";
+import ProjectCard from "../components/ProjectCard.astro";
 ---
 
 <Layout
@@ -15,34 +19,108 @@ import DeepDiveSummaryCard from "../components/DeepDiveSummaryCard.astro";
 	ogTitle="About Jenson Searle"
 	ogDescription="Senior Gameplay Engineer - Systems & Tools"
 >
-	<H1 class="text-center -mt-6">Jenson Searle</H1>
-	<H2 class="text-center justify-center">
-		Senior Gameplay Engineer
-		<br class="md:hidden" />
-		<span class="hidden md:inline-block">&nbsp;-&nbsp;</span>
-		Systems & Tools
-	</H2>
-	<div class="flex flex-col md:flex-row my-6">
-		<div class="flex-1/3">
-			<HoverTilt className="mx-auto w-min">
-				<Yggdrasil class="w-64 h-64" />
-			</HoverTilt>
+	<article>
+		<div class="flex flex-col lg:flex-row gap-6 -mt-6">
+			<div class="flex flex-col md:flex-row lg:flex-col text-center min-w-max">
+				<div>
+					<H1>Jenson Searle</H1>
+					<H2 class="border-none justify-center max-md:text-2xl">
+						Senior Gameplay Engineer
+						<br />
+						Systems & Tools
+					</H2>
+				</div>
+				<HoverTilt className="mx-auto w-min">
+					<Yggdrasil class="w-48 h-48 lg:w-32 lg:h-32" />
+				</HoverTilt>
+			</div>
+			<DeepDiveCard
+				deepdiveId="spellcrafting"
+				class="my-auto"
+				highlightCTA
+			/>
 		</div>
-		<div class="flex-2/3 text-center my-auto">
-			<Large class="text-xl">Building the systems behind gameplay.</Large>
-			<P class="max-w-[40rem] mx-auto">
-				I design and implement foundational gameplay architecture,
-				extensible runtime systems, and designer-facing development
-				tools. My work spans Unreal Engine, Unity, Godot, and custom
-				engines, using C++ and C#.
-			</P>
-			<div class="mt-6 flex flex-row gap-6 justify-center">
-				<LinkButton href="/tech">Technical Deep Dives</LinkButton>
-				<LinkButton href="/resume" kind="outline">
-					Résumé
-				</LinkButton>
+		<P class="max-w-[40rem] mx-auto mb-6">
+			I design and implement foundational gameplay architecture,
+			extensible runtime systems, and designer-facing development tools.
+			My work spans Unreal Engine, Unity, Godot, and custom engines, using
+			C++ and C#.
+		</P>
+	</article>
+	<Divider />
+	<H3 class="text-center">Selected Works</H3>
+	<div class="w-full flex justify-center">
+		<Carousel
+			opts={{ loop: false }}
+			className="grow flex flex-col max-w-full big:max-w-[832px] mt-6"
+			buttonLayout="horizontal"
+			client:visible
+		>
+			<ProjectCard slot="slide0" projectId="pnoq" />
+			<ProjectCard slot="slide1" projectId="katalyst" />
+			<ProjectCard slot="slide2" projectId="graduated-cylinders" />
+		</Carousel>
+	</div>
+	<article class="mx-auto max-w-[40rem] my-6">
+		<H3 class="text-center">About Myself</H3>
+		<P>
+			I've been learning how to program for most of my life (since I was
+			eight, in fact!). Over the years, I've developed a set of principles
+			-- a <span class="italic">philosophy</span>, if you will -- that
+			have come to shape how I approach engineering and the things I
+			create.
+		</P>
+		<P>
+			Fundamentally, I believe that good gameplay engineering (or any form
+			of engineering, for that matter) starts with understanding the
+			experience a system is meant to create, both for the player and for
+			the people building the game. Tools, architecture, and abstractions
+			should be built to serve that purpose, rather than becoming ends in
+			themselves. Good systems and tools are an integral part of the
+			gameplay development experience, empowering designers and engineers
+			alike to explore ideas, iterate, and ultimately craft better
+			experiences for players.
+		</P>
+		<P>
+			This means the value of engineering isn't measured quite as simply
+			as just how quickly or efficiently something can be built, but also
+			by the experience it creates and the care that goes into creating
+			it. Making thoughtful decisions, solving the right problems, and
+			increasing expressivity are what make engineering genuinely valuable
+			to the humans making games for other humans to enjoy.
+		</P>
+		<P>
+			The process matters just as much as the product -- programming is a
+			craft I genuinely enjoy, and I want the things I build to reflect
+			that same care and enthusiasm. Tools and technologies should empower
+			that process, not replace the parts that make it worthwhile. My goal
+			is to build things worth experiencing, and to enjoy the process of
+			making them.
+		</P>
+	</article>
+	<Divider />
+	<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-center mt-12">
+		<div class="bg-secondary rounded-md p-6 border border-theme-blue shadow-lg motion-safe:hover:-translate-y-2 transition-all">
+			<H4>Explore</H4>
+			<P>Dive into what I've been working on</P>
+			<LinkButton href="/tech" class="mt-6">
+				Technical Deep Dives
+			</LinkButton>
+		</div>
+		<div class="bg-secondary rounded-md p-6 border border-theme-pink shadow-lg motion-safe:hover:-translate-y-2 transition-all">
+			<H4>Discover</H4>
+			<P>View my experience and credentials</P>
+			<div class="grid grid-cols-2 gap-6 mt-6">
+				<LinkButton href="/selected-work">Selected Works</LinkButton>
+				<LinkButton href="/resume">Résumé</LinkButton>
 			</div>
 		</div>
+		<div class="bg-secondary rounded-md p-6 border border-theme-green shadow-lg md:col-span-2 lg:col-span-1 motion-safe:hover:-translate-y-2 transition-all">
+			<H4>Connect</H4>
+			<P>Get in touch to chat or ask questions</P>
+			<LinkButton href="/contact" class="mt-6">
+				Contact
+			</LinkButton>
+		</div>
 	</div>
-	<DeepDiveSummaryCard entry="spellcrafting" />
 </Layout>

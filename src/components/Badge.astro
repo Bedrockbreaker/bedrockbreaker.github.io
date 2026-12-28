@@ -1,0 +1,11 @@
+---
+import { GetClasses, type BadgePropsAstro } from "../util/BadgeVariants";
+
+export type Props = BadgePropsAstro;
+
+const { kind, class: className, ...props } = Astro.props;
+---
+
+<span data-slot="badge" class:list={GetClasses({ kind, className })} {...props}>
+	<slot />
+</span>
