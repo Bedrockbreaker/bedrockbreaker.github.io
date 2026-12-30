@@ -208,9 +208,8 @@ function CarouselWrapper({
 	</CarouselContext.Provider>;
 }
 
-export function Carousel({ buttonLayout = "stacked", ...props }: CarouselComponentProps) {
+export function Carousel({ buttonLayout = "stacked", opts, ...props }: CarouselComponentProps) {
 	const [carouselApi, setCarouselApi] = useState<CarouselApi>();
-	const { prefersReducedMotion } = useAccessibility();
 
 	const slides: { index: number, slide: string }[] = [];
 	for (const key in props) {
@@ -220,11 +219,14 @@ export function Carousel({ buttonLayout = "stacked", ...props }: CarouselCompone
 	}
 	slides.sort((a, b) => a.index - b.index);
 
-	useEffect(() => {
-		carouselApi?.reInit({ duration: prefersReducedMotion === "reduce" ? 0 : 25 });
-	}, [carouselApi, prefersReducedMotion]);
+	opts = {
+		breakpoints: {
+			"(prefers-reduced-motion: reduce)": { duration: 0 },
+		},
+		...opts
+	}
 
-	return <CarouselWrapper setApi={setCarouselApi} {...props}>
+	return <CarouselWrapper setApi={setCarouselApi} opts={opts} {...props}>
 		<div className={buttonLayout === "horizontal" ? "flex flex-row items-center" : ""}>
 			{buttonLayout === "horizontal" && <CarouselPrevious className="mr-6" />}
 			<CarouselContent>
@@ -295,7 +297,7 @@ export function CarouselPrevious({
 		kind={kind}
 		size={size}
 		className={
-			"size-8 rounded-full "
+			"size-8 rounded-full not-disabled:cursor-pointer "
 			+ (orientation === "vertical" ? "rotate-90 " : "")
 			+ className
 		}
@@ -324,7 +326,7 @@ export function CarouselNext({
 		kind={kind}
 		size={size}
 		className={
-			"size-8 rounded-full "
+			"size-8 rounded-full not-disabled:cursor-pointer "
 			+ (orientation === "vertical" ? "rotate-90 " : "")
 			+ className
 		}

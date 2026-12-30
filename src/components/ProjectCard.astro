@@ -24,13 +24,13 @@ if (project === undefined)
 ---
 
 <article
-	class="flex flex-col md:flex-row items-center bg-secondary rounded-md border shadow-lg p-6 gap-6"
+	class="flex flex-col md:flex-row items-center bg-secondary rounded-md border shadow-lg p-6 gap-6 w-1/2"
 	{...props}
 >
-	<div class="md:hidden -mt-6">
+	<div class="md:hidden -mt-6 text-center">
 		<H4>{project.data.title}</H4>
 	</div>
-	<HoverTilt className="self-center min-w-64">
+	<HoverTilt className="self-center md:min-w-32">
 		<Image
 			src={project.data.thumbnail}
 			alt={project.data.thumbnailAlt}
@@ -40,16 +40,16 @@ if (project === undefined)
 			class="rounded-md"
 		/>
 	</HoverTilt>
-	<div class="flex flex-col">
+	<div class="flex flex-col max-md:items-center">
 		<H4 class="max-md:hidden mt-3!">{project.data.title}</H4>
-		<div class="flex flex-row gap-1 md:mt-6 max-md:justify-center">
+		<div class="flex flex-row flex-wrap gap-1 md:mt-6 max-md:justify-center">
 			{project.data.badges.map(({ text, kind }) => (
 				<Badge kind={kind}>{text}</Badge>
 			))}
 		</div>
-		<Muted>{project.data.description}</Muted>
+		<Muted class="max-md:text-center">{project.data.description}</Muted>
 		<div class="grow" />
-		<div class="flex flex-row gap-6 mt-6 max-md:justify-center">
+		<div class="flex flex-row flex-wrap gap-x-6 gap-y-1 mt-6 max-md:justify-center">
 			{project.data.links?.map(({ url, text, icon }) => (
 				<LinkButton href={url} target="_blank">
 					{text}
